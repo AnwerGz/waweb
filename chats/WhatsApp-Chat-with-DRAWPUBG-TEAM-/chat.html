@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp-Chat-with-DRAWPUBG-TEAM-</title>
+  <style>
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background: #e5ddd5;
+      color: #111;
+    }
+
+    #chat-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* ===== DATE SEPARATOR ===== */
+    .date-separator {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 8px;
+    }
+    .date-separator span {
+      background: rgba(255,255,255,0.85);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #555;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    /* ===== SYSTEM MESSAGE ===== */
+    .system-message {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      background: rgba(255,255,255,0.7);
+      border-radius: 8px;
+      padding: 5px 12px;
+      margin: 4px auto;
+      max-width: 80%;
+    }
+
+    /* ===== MESSAGE BUBBLE ===== */
+    .message {
+      max-width: 72%;
+      padding: 6px 9px 20px;
+      border-radius: 8px;
+      position: relative;
+      margin: 1px 0;
+      background: #fff;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.12);
+      align-self: flex-start;
+      word-break: break-word;
+    }
+
+    /* .me is applied by the viewer JS based on config.json */
+    .message.me {
+      background: #dcf8c6;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .message.other {
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .message-sender {
+      font-size: 12px;
+      font-weight: 600;
+      color: #128c7e;
+      margin-bottom: 3px;
+    }
+    .message.me .message-sender { display: none; }
+
+    .message-text { line-height: 1.5; }
+    .message-caption { font-size: 13px; color: #333; margin-top: 4px; line-height: 1.4; }
+
+    .message-time {
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+      font-size: 10px;
+      color: #999;
+      white-space: nowrap;
+    }
+
+    /* ===== MEDIA ===== */
+    .media-container {
+      margin: 2px 0 4px;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 300px;
+    }
+
+    .media-container img {
+      display: block;
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: max-height 0.3s ease;
+      object-fit: cover;
+    }
+    .media-container img.expanded {
+      max-height: 600px;
+      object-fit: contain;
+    }
+
+    .media-container video {
+      display: block;
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 6px;
+    }
+
+    .media-container audio {
+      display: block;
+      width: 100%;
+      min-width: 200px;
+    }
+
+    .sticker-container { background: transparent; box-shadow: none; }
+    .sticker { max-width: 150px !important; max-height: 150px !important; object-fit: contain !important; }
+
+    .drive-media iframe {
+      width: 300px;
+      height: 200px;
+      border-radius: 6px;
+    }
+
+    .doc-container { background: #f5f5f5; border-radius: 8px; padding: 8px 10px; }
+    .doc-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #333; }
+    .doc-link:hover { color: #075e54; }
+    .doc-icon { font-size: 22px; }
+    .doc-name { font-size: 13px; word-break: break-all; }
+
+    .media-label { display: block; font-size: 11px; color: #888; margin-top: 3px; }
+    .media-not-found { color: #c0392b; font-size: 12px; font-style: italic; padding: 4px 0; }
+    .media-omitted { color: #999; font-size: 12px; font-style: italic; }
+    .deleted { color: #aaa; font-size: 13px; font-style: italic; }
+
+    /* ===== LINKS ===== */
+    .message-text a, .message-caption a {
+      color: #075e54;
+      word-break: break-all;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .message { max-width: 88%; }
+      .media-container { max-width: 240px; }
+      .drive-media iframe { width: 240px; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="chat-container">
+    <div class="date-separator"><span>27/01/2019</span></div>
+    <div class="system-message">Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. *Learn more*</div>
+    <div class="system-message">You left</div>
+    <div class="date-separator"><span>11/02/2019</span></div>
+    <div class="system-message">Alan || SDIT AU 13 added you</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="11/02/2019" data-time="20:05" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Eh tolong fotoin soal bhs inggris</div>
+  <div class="message-time">20:05</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="11/02/2019" data-time="21:12" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Klo 5 b udah formatif bhs Inggris</div>
+  <div class="message-time">21:12</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="11/02/2019" data-time="21:12" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Jadi bukunya gk ta bawa</div>
+  <div class="message-time">21:12</div>
+</div>
+    <div class="date-separator"><span>16/02/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="16/02/2019" data-time="20:52" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">....</div>
+  <div class="message-time">20:52</div>
+</div>
+    <div class="date-separator"><span>19/02/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="19/02/2019" data-time="18:57" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">&lt;Media omitted&gt;<br>Silahkan</div>
+  <div class="message-time">18:57</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="19/02/2019" data-time="18:57" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">18:57</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="19/02/2019" data-time="18:57" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190217-WA0008.webp (file attached)</div>
+  <div class="message-time">18:57</div>
+</div>
+    <div class="date-separator"><span>20/02/2019</span></div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/02/2019" data-time="06:15" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Ok</div>
+  <div class="message-time">06:15</div>
+</div>
+    <div class="date-separator"><span>23/02/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="23/02/2019" data-time="17:39" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">&lt;Media omitted&gt;<br>Ini bisa jadi contoh buat gambar</div>
+  <div class="message-time">17:39</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="23/02/2019" data-time="17:39" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Itu buatan ku</div>
+  <div class="message-time">17:39</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="23/02/2019" data-time="18:59" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Background nya?</div>
+  <div class="message-time">18:59</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="23/02/2019" data-time="19:01" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Itu editan</div>
+  <div class="message-time">19:01</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="23/02/2019" data-time="19:02" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Orang nya gk ngambar sendiri</div>
+  <div class="message-time">19:02</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="23/02/2019" data-time="19:11" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190224-WA0000.webp (file attached)</div>
+  <div class="message-time">19:11</div>
+</div>
+    <div class="date-separator"><span>24/02/2019</span></div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="24/02/2019" data-time="17:59" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Pake gacha</div>
+  <div class="message-time">17:59</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Yap</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kok tau</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190224-WA0010.webp (file attached)</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190224-WA0000.webp (file attached)</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190224-WA0009.webp (file attached)</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190224-WA0008.webp (file attached)</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="18:16" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">&lt;Media omitted&gt;<br>Ini karya ku sendiri😄</div>
+  <div class="message-time">18:16</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="24/02/2019" data-time="18:18" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kawai</div>
+  <div class="message-time">18:18</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="19:06" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kamu tau dari mana</div>
+  <div class="message-time">19:06</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="19:06" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20181030-WA0006.webp (file attached)</div>
+  <div class="message-time">19:06</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="24/02/2019" data-time="19:49" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Dulu aku suka pake gacha</div>
+  <div class="message-time">19:49</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="24/02/2019" data-time="19:49" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Kalo mau buat skin</div>
+  <div class="message-time">19:49</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="24/02/2019" data-time="19:49" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">STK-20190203-WA0004.webp (file attached)</div>
+  <div class="message-time">19:49</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="20:04" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Ooo</div>
+  <div class="message-time">20:04</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="24/02/2019" data-time="20:04" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Keren gk ki</div>
+  <div class="message-time">20:04</div>
+</div>
+    <div class="date-separator"><span>26/02/2019</span></div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="26/02/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Ga</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="26/02/2019" data-time="19:28" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">ga keren</div>
+  <div class="message-time">19:28</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="26/02/2019" data-time="19:28" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Tapi bagus 👍🏻</div>
+  <div class="message-time">19:28</div>
+</div>
+    <div class="date-separator"><span>17/03/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="17/03/2019" data-time="06:51" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Oi</div>
+  <div class="message-time">06:51</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="17/03/2019" data-time="06:52" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Podo ae</div>
+  <div class="message-time">06:52</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="17/03/2019" data-time="06:52" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Keren</div>
+  <div class="message-time">06:52</div>
+</div>
+    <div class="date-separator"><span>20/03/2019</span></div>
+    <div class="system-message">You&#39;re now an admin</div>
+    <div class="date-separator"><span>21/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/03/2019" data-time="20:41" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Akhirnya</div>
+  <div class="message-time">20:41</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/03/2019" data-time="20:41" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Jadi Admi juga</div>
+  <div class="message-time">20:41</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/03/2019" data-time="20:41" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">*Admin</div>
+  <div class="message-time">20:41</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/03/2019" data-time="20:41" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">...</div>
+  <div class="message-time">20:41</div>
+</div>
+    <div class="date-separator"><span>22/03/2019</span></div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="22/03/2019" data-time="05:03" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Di mana</div>
+  <div class="message-time">05:03</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="22/03/2019" data-time="05:03" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Whele Craft?</div>
+  <div class="message-time">05:03</div>
+</div>
+    <div class="date-separator"><span>23/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="23/03/2019" data-time="05:54" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">In DrawTeam Group</div>
+  <div class="message-time">05:54</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="23/03/2019" data-time="06:36" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">O</div>
+  <div class="message-time">06:36</div>
+</div>
+    <div class="date-separator"><span>24/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="24/03/2019" data-time="06:28" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="24/03/2019" data-time="06:28" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:28</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="24/03/2019" data-time="17:46" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">WALAIKUM salam</div>
+  <div class="message-time">17:46</div>
+</div>
+    <div class="date-separator"><span>25/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="25/03/2019" data-time="06:27" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:27</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="25/03/2019" data-time="06:27" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="25/03/2019" data-time="16:33" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">STK-20190209-WA0002.webp (file attached)</div>
+  <div class="message-time">16:33</div>
+</div>
+    <div class="date-separator"><span>26/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="26/03/2019" data-time="06:09" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:09</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="26/03/2019" data-time="06:09" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">06:09</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="26/03/2019" data-time="17:07" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Eh nanti golden tiket nya diapakan</div>
+  <div class="message-time">17:07</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="26/03/2019" data-time="18:52" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Tolong jawab</div>
+  <div class="message-time">18:52</div>
+</div>
+    <div class="date-separator"><span>29/03/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="29/03/2019" data-time="15:28" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">15:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="29/03/2019" data-time="15:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Di Robek lan</div>
+  <div class="message-time">15:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="29/03/2019" data-time="15:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">😅</div>
+  <div class="message-time">15:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="29/03/2019" data-time="17:50" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Sem</div>
+  <div class="message-time">17:50</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="29/03/2019" data-time="20:39" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text"><a href="https://youtu.be/c0oTgSj4Fyw" target="_blank" rel="noopener">https://youtu.be/c0oTgSj4Fyw</a></div>
+  <div class="message-time">20:39</div>
+</div>
+    <div class="date-separator"><span>30/03/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="30/03/2019" data-time="07:48" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">07:48</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="30/03/2019" data-time="09:13" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahahaha</div>
+  <div class="message-time">09:13</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="30/03/2019" data-time="09:13" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Lucu amat</div>
+  <div class="message-time">09:13</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="30/03/2019" data-time="10:13" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Jumpscare lan!!!!</div>
+  <div class="message-time">10:13</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="30/03/2019" data-time="10:13" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kaget aku</div>
+  <div class="message-time">10:13</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="30/03/2019" data-time="10:14" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Haha</div>
+  <div class="message-time">10:14</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="30/03/2019" data-time="10:15" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">STK-20181219-WA0013.webp (file attached)</div>
+  <div class="message-time">10:15</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="30/03/2019" data-time="10:15" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">STK-20181219-WA0027.webp (file attached)</div>
+  <div class="message-time">10:15</div>
+</div>
+    <div class="date-separator"><span>31/03/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="31/03/2019" data-time="09:06" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text"><a href="https://youtu.be/G3qxPNm3WOA" target="_blank" rel="noopener">https://youtu.be/G3qxPNm3WOA</a></div>
+  <div class="message-time">09:06</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="31/03/2019" data-time="12:32" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahahaha</div>
+  <div class="message-time">12:32</div>
+</div>
+    <div class="date-separator"><span>02/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="18:33" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">18:33</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:41" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">woi lan apa nama file nya</div>
+  <div class="message-time">18:41</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:42" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">LAN!!!!!!!!!!!!!!!!</div>
+  <div class="message-time">18:42</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="18:45" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kata nya kamu hp nya dipake</div>
+  <div class="message-time">18:45</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="18:45" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Ummi mu ke luar kota</div>
+  <div class="message-time">18:45</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="18:46" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Tanya aja ama kakak q</div>
+  <div class="message-time">18:46</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="18:46" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">IGG broforce</div>
+  <div class="message-time">18:46</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:47" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">pake leptop</div>
+  <div class="message-time">18:47</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:47" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">oo</div>
+  <div class="message-time">18:47</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:47" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">data apa?</div>
+  <div class="message-time">18:47</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:47" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">oettt</div>
+  <div class="message-time">18:47</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:48" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">oo udah lan makasih..</div>
+  <div class="message-time">18:48</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="18:48" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">trus ya apa donlotny?</div>
+  <div class="message-time">18:48</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:19" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Gk tau</div>
+  <div class="message-time">19:19</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:19" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Coba aja kalo bisa</div>
+  <div class="message-time">19:19</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">nce</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">yoopo to lan</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Tih</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bisa gak</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">what</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">ga tau nyoba nyoba</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bntr</div>
+  <div class="message-time">19:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">ok</div>
+  <div class="message-time">19:29</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:35" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bisa multiplayer kok tih</div>
+  <div class="message-time">19:35</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:35" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">iya tauk</div>
+  <div class="message-time">19:35</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:35" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">maalahnya</div>
+  <div class="message-time">19:35</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="02/04/2019" data-time="19:35" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">yaapa</div>
+  <div class="message-time">19:35</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="02/04/2019" data-time="19:46" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Nanti kamu maen nanti aku nyusul</div>
+  <div class="message-time">19:46</div>
+</div>
+    <div class="date-separator"><span>05/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="05/04/2019" data-time="18:14" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">*TAMBAH PAKET 5 GB*<br><br>Asli, bener bisa buat tambah paketan 5 GB!<br><br>🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲🚲<br><br>DICIPTAKAN OLEH PROFESOR ALI.<br><br>KIRIMKAN KE 5 GRUP DAN TUNGGU SMS MASUK!<br><br>SUMPAH DEMI TUHAN!</div>
+  <div class="message-time">18:14</div>
+</div>
+    <div class="date-separator"><span>06/04/2019</span></div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="06/04/2019" data-time="06:49" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">ok...?</div>
+  <div class="message-time">06:49</div>
+</div>
+    <div class="date-separator"><span>07/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="07/04/2019" data-time="18:39" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">18:39</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="07/04/2019" data-time="18:39" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Ini water base ku di minecraft</div>
+  <div class="message-time">18:39</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="07/04/2019" data-time="20:45" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Iya iya bagus kok lan</div>
+  <div class="message-time">20:45</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:58" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Aku tau kok lan kamu pinter berkreasi</div>
+  <div class="message-time">20:58</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:58" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Btw..</div>
+  <div class="message-time">20:58</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:58" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Sekarang minecraft dah ga jaman</div>
+  <div class="message-time">20:58</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:58" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Karena...</div>
+  <div class="message-time">20:58</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:58" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Di al uswah</div>
+  <div class="message-time">20:58</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="07/04/2019" data-time="20:59" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Q kurang ngertos xD</div>
+  <div class="message-time">20:59</div>
+</div>
+    <div class="date-separator"><span>15/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="15/04/2019" data-time="18:33" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text"><a href="https://youtu.be/8j-Oj5RYXhM" target="_blank" rel="noopener">https://youtu.be/8j-Oj5RYXhM</a></div>
+  <div class="message-time">18:33</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="15/04/2019" data-time="19:10" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Iya Lan</div>
+  <div class="message-time">19:10</div>
+</div>
+    <div class="date-separator"><span>17/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="17/04/2019" data-time="10:24" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Zak aku tak kerumah mu ya</div>
+  <div class="message-time">10:24</div>
+</div>
+    <div class="date-separator"><span>18/04/2019</span></div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:23" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Assalamu’alaikum</div>
+  <div class="message-time">17:23</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:23" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">17:23</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:23" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">17:23</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:23" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Masudku Selamat Sore</div>
+  <div class="message-time">17:23</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:24" data-type="media_omitted">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">17:24</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:24" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kamu lagi ngapain</div>
+  <div class="message-time">17:24</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:24" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20190209-WA0002.webp (file attached)</div>
+  <div class="message-time">17:24</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:24" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Berdiri</div>
+  <div class="message-time">17:24</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:24" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">STK-20181030-WA0006.webp (file attached)</div>
+  <div class="message-time">17:24</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Maksud?</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Aku lagi berdiri</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">....</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahaha</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">....... Mulu</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">STK-20190418-WA0003.webp (file attached)</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Yes</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Bilang sesuatu donk</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kamu hari Sabtu ikut kerumah Zaki ta</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">#### ### ###</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kerjain PR breng</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:25" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Klo semua ikut</div>
+  <div class="message-time">17:25</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Jadi....</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Tih ngambar komik nya harus A3 ta</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kalo bisa</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">All draw team yg ikut</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Iya</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Kamu ga denger ustadzah Dewi Ta</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Lan</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Aku dener</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Di kertas biru la ada seh pemberitahuan nya</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">*denger</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">....</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:26" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bntr</div>
+  <div class="message-time">17:26</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Napa</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181220-WA0000.webp (file attached)</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:27" data-type="deleted">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahaha</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Aku lupa bawa buku gambar A3</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">&gt;W&lt;</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Haha</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:27" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Yauda</div>
+  <div class="message-time">17:27</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Aku minta</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">O iya</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">*BUY*</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Mantap namanya juga SI alan</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">HahahHa</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Ga lah lan</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Di rumah zaki ada VR lho</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Do not Cry</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Aku juga ada kok</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Alanchang</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">So</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Di</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Ps</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Juga</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Jeff the killer</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bkn</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">*APA*</div>
+  <div class="message-time">17:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181110-WA0010.webp (file attached)</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Bkn ps</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kap!!!</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Hehe</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Di Tony cur</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">*cry</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Akhirnya tau tu anak kacang beruntung</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahaha</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:29" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Udh pada tau blom lagu Alan walker yg collab ama PUBG</div>
+  <div class="message-time">17:29</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Belom</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">bagussss bgt looohh</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181106-WA0011.webp (file attached)</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Liat to</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Judulnya</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">OveOveOve</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">On My Way</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Onyetevuevue</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:30" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Inget ga Lagunya Fikri</div>
+  <div class="message-time">17:30</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:31" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Ovobim *OSAS!*</div>
+  <div class="message-time">17:31</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:31" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">UveUveUveAnyetebene</div>
+  <div class="message-time">17:31</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:31" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">UveUveUveAnyetebene</div>
+  <div class="message-time">17:31</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:33" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">🕌 😲        🐋</div>
+  <div class="message-time">17:33</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="18/04/2019" data-time="17:33" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">LETS GO TO MASJID</div>
+  <div class="message-time">17:33</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="18/04/2019" data-time="17:57" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Done</div>
+  <div class="message-time">17:57</div>
+</div>
+    <div class="date-separator"><span>19/04/2019</span></div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="06:59" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Siap!</div>
+  <div class="message-time">06:59</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="07:00" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Itu sebenarnya laguku! Trs sama fikri ikut ikut sampai sekarang dan diganti</div>
+  <div class="message-time">07:00</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="07:01" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Knp masih aja itu dibilang lagunya fikri 😢</div>
+  <div class="message-time">07:01</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="07:02" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Wii lan!</div>
+  <div class="message-time">07:02</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="07:02" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">R33333</div>
+  <div class="message-time">07:02</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="19/04/2019" data-time="07:02" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Reeeeeee</div>
+  <div class="message-time">07:02</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="19/04/2019" data-time="07:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kamu kan gk bilang R33333</div>
+  <div class="message-time">07:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="19/04/2019" data-time="08:15" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Heiiiiiii!!!!!</div>
+  <div class="message-time">08:15</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="19/04/2019" data-time="08:15" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">SyiNopaaaaalll...</div>
+  <div class="message-time">08:15</div>
+</div>
+    <div class="date-separator"><span>20/04/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="06:08" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Kalo gitu knp lagunya ga bermerek Zaki Man</div>
+  <div class="message-time">06:08</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="06:09" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181110-WA0008.webp (file attached)</div>
+  <div class="message-time">06:09</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="20/04/2019" data-time="07:13" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Haha</div>
+  <div class="message-time">07:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="08:28" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">🥴🥴🥴</div>
+  <div class="message-time">08:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="08:43" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Apa zaki girl ta</div>
+  <div class="message-time">08:43</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="09:27" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Serah</div>
+  <div class="message-time">09:27</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="09:28" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">kan Uangmu kepada saya</div>
+  <div class="message-time">09:28</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="09:36" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Dasar anak kebanyakan OQ</div>
+  <div class="message-time">09:36</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="09:36" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">IQ</div>
+  <div class="message-time">09:36</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="09:37" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">AAAAAARRRRRGGGGGGG</div>
+  <div class="message-time">09:37</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="09:38" data-type="deleted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">09:38</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="09:38" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Beginni... Rassanya jika makhlum bummi... Eh, makhluk bummi... Bertingkah laku seperti ini gara gara gizi dan IQ yang terallu tinggi.!.! Ini pasti orang yang plaing kurang langka.... (Kafe)RRRRRR</div>
+  <div class="message-time">09:38</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="09:39" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">🤪</div>
+  <div class="message-time">09:39</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="09:39" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hahahha</div>
+  <div class="message-time">09:39</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="10:21" data-type="deleted">
+  <div class="message-sender">+62 878-7842-4573</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">10:21</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="10:22" data-type="deleted">
+  <div class="message-sender">+62 878-7842-4573</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">10:22</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="10:22" data-type="deleted">
+  <div class="message-sender">+62 878-7842-4573</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">10:22</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="10:25" data-type="deleted">
+  <div class="message-sender">+62 878-7842-4573</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">10:25</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="20/04/2019" data-time="13:49" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Mas Javi dijemput jam berapa?</div>
+  <div class="message-time">13:49</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="20/04/2019" data-time="13:59" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">....</div>
+  <div class="message-time">13:59</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="16:07" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Fatih bukumu ketinggalan!</div>
+  <div class="message-time">16:07</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="16:07" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Buku gambar</div>
+  <div class="message-time">16:07</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="20/04/2019" data-time="16:12" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Oh kasian</div>
+  <div class="message-time">16:12</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="20/04/2019" data-time="16:12" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Btw kalian udah bikin komik</div>
+  <div class="message-time">16:12</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="16:27" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Kurang dikit</div>
+  <div class="message-time">16:27</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="16:27" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Aku baris ke-4 sekarang</div>
+  <div class="message-time">16:27</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="16:27" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Itu yang ngomong bunda javi loh</div>
+  <div class="message-time">16:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="20/04/2019" data-time="17:32" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Nce nce nce....</div>
+  <div class="message-time">17:32</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="20/04/2019" data-time="17:32" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Lan lan no sopan Raul!</div>
+  <div class="message-time">17:32</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="20/04/2019" data-time="17:32" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">*tauk</div>
+  <div class="message-time">17:32</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="20/04/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Tauh</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="20/04/2019" data-time="18:15" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Keceplosan</div>
+  <div class="message-time">18:15</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="19:14" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">STK-20190420-WA0005.webp (file attached)</div>
+  <div class="message-time">19:14</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="20/04/2019" data-time="19:14" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">STK-20181110-WA0028.webp (file attached)</div>
+  <div class="message-time">19:14</div>
+</div>
+    <div class="date-separator"><span>21/04/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="09:49" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">09:49</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="09:50" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Ini di laptop lho</div>
+  <div class="message-time">09:50</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="09:50" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Nama : Garvil_kitty</div>
+  <div class="message-time">09:50</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/04/2019" data-time="09:53" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Ok aku nanti add ya</div>
+  <div class="message-time">09:53</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="10:04" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Ya</div>
+  <div class="message-time">10:04</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/04/2019" data-time="14:42" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">udh lan</div>
+  <div class="message-time">14:42</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="18:59" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Eee what de bois</div>
+  <div class="message-time">18:59</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:00" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Lan bisa ga pulang jam 5 sore seperti biasa??</div>
+  <div class="message-time">19:00</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="19:03" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kayak nya</div>
+  <div class="message-time">19:03</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="19:03" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Zak gantian po o</div>
+  <div class="message-time">19:03</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="19:03" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kamu kerumah q</div>
+  <div class="message-time">19:03</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:12" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Ok</div>
+  <div class="message-time">19:12</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:13" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Yasin juga kerumahku e</div>
+  <div class="message-time">19:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:13" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Okok</div>
+  <div class="message-time">19:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:13" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Bisa gk jam setengah 5 pulangnya lan?</div>
+  <div class="message-time">19:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:13" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Jam 9 berangkatnya</div>
+  <div class="message-time">19:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:15" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Oh iya btw alamatmu mana ya</div>
+  <div class="message-time">19:15</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:16" data-type="deleted">
+  <div class="message-sender">+62 878-7842-4573</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">19:16</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="19:16" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kamu lupa</div>
+  <div class="message-time">19:16</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="19:17" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Medayu selatang gang 11 j48</div>
+  <div class="message-time">19:17</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:51" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Ok shiap</div>
+  <div class="message-time">19:51</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="19:51" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">Yup</div>
+  <div class="message-time">19:51</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/04/2019" data-time="20:12" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Aslinya aku juga mau ikut..</div>
+  <div class="message-time">20:12</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/04/2019" data-time="20:12" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Tapi ga ada yg nganter</div>
+  <div class="message-time">20:12</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/04/2019" data-time="20:13" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Ortu ku pergi luar kota semua</div>
+  <div class="message-time">20:13</div>
+</div>
+    <div class="message" data-sender="+62 878-7842-4573" data-date="21/04/2019" data-time="20:40" data-type="text">
+  <div class="message-sender">+62 878-7842-4573</div>
+  
+  <div class="message-text">WOKE</div>
+  <div class="message-time">20:40</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="21:06" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">....</div>
+  <div class="message-time">21:06</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="21:33" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Minta tolong kakak mu</div>
+  <div class="message-time">21:33</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="21:34" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Btw kakak mu kan gk bisa naek motor gk</div>
+  <div class="message-time">21:34</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/04/2019" data-time="21:34" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Kyk nya gk bisa</div>
+  <div class="message-time">21:34</div>
+</div>
+    <div class="date-separator"><span>06/05/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="06/05/2019" data-time="09:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">😄 *Selamat Menuaikan Ibadah Puasa* 😄</div>
+  <div class="message-time">09:27</div>
+</div>
+    <div class="date-separator"><span>01/06/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="01/06/2019" data-time="12:21" data-type="media_omitted">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">12:21</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="01/06/2019" data-time="12:21" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Sudah tidak terasa sebentar lagi *RAMADHAN*  selesai<br><br>Semoga kita bisa bertemu *RAMADHAN* di tahun depan <br>Amiin....😄😄</div>
+  <div class="message-time">12:21</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Apa sih kamu lan</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Ga seru</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Kamu kirimin kesemua Grup</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181110-WA0010.webp (file attached)</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181220-WA0000.webp (file attached)</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="01/06/2019" data-time="20:00" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Haha</div>
+  <div class="message-time">20:00</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:01" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Hem</div>
+  <div class="message-time">20:01</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="01/06/2019" data-time="20:01" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Apa</div>
+  <div class="message-time">20:01</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:01" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Dah tarawih?</div>
+  <div class="message-time">20:01</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">STK-20181030-WA0005.webp (file attached)</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Dh</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Sama</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Tarawihnyq cepat bgt</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Aku baru pulang</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Oo</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:02" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Dari masjid</div>
+  <div class="message-time">20:02</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="01/06/2019" data-time="20:05" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">IMG-20190601-WA0008.jpg (file attached)<br>Gini lho lan Cari gambar yang beda. 🙂☝</div>
+  <div class="message-time">20:05</div>
+</div>
+    <div class="date-separator"><span>03/06/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="03/06/2019" data-time="09:39" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">09:39</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="03/06/2019" data-time="09:39" data-type="media_omitted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="media-omitted">📎 Media tidak tersedia</span>
+  
+  <div class="message-time">09:39</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="03/06/2019" data-time="09:40" data-type="deleted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">09:40</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="03/06/2019" data-time="09:41" data-type="deleted">
+  <div class="message-sender">Ari Kusuma</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">09:41</div>
+</div>
+    <div class="date-separator"><span>21/06/2019</span></div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/06/2019" data-time="07:42" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">IMG-20190621-WA0001.jpg (file attached)<br>Aku coba ikuti kalian pake Ibis painting!. Ternyata bagus aplikasi nya.</div>
+  <div class="message-time">07:42</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/06/2019" data-time="07:43" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Aku juga bisa</div>
+  <div class="message-time">07:43</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/06/2019" data-time="07:44" data-type="deleted">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  <span class="deleted">🚫 Pesan ini telah dihapus</span>
+  
+  <div class="message-time">07:44</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/06/2019" data-time="08:24" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Inikan yang di Ig mu tih</div>
+  <div class="message-time">08:24</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/06/2019" data-time="08:26" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Lho kamu tau</div>
+  <div class="message-time">08:26</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="21/06/2019" data-time="08:27" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Iya</div>
+  <div class="message-time">08:27</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/06/2019" data-time="08:28" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Kamu kan tau lan</div>
+  <div class="message-time">08:28</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/06/2019" data-time="11:38" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Tau lah</div>
+  <div class="message-time">11:38</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/06/2019" data-time="11:38" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Aku kan denger perkataan mu dengan zaki</div>
+  <div class="message-time">11:38</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="21/06/2019" data-time="11:39" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Jadi aku liat ig mu pake ig bundaku.😅</div>
+  <div class="message-time">11:39</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="21/06/2019" data-time="12:38" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">Apa nama ignya</div>
+  <div class="message-time">12:38</div>
+</div>
+    <div class="date-separator"><span>22/06/2019</span></div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="22/06/2019" data-time="15:18" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Nama nya : javi gila🤣🤣🤣😅</div>
+  <div class="message-time">15:18</div>
+</div>
+    <div class="message" data-sender="Pks-Bu Dewi" data-date="22/06/2019" data-time="15:19" data-type="text">
+  <div class="message-sender">Pks-Bu Dewi</div>
+  
+  <div class="message-text">-_-#</div>
+  <div class="message-time">15:19</div>
+</div>
+    <div class="message" data-sender="Ari Kusuma" data-date="22/06/2019" data-time="22:58" data-type="text">
+  <div class="message-sender">Ari Kusuma</div>
+  
+  <div class="message-text">Kamu ketawa mulu lan.<br>😢 Hiks</div>
+  <div class="message-time">22:58</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="22/06/2019" data-time="23:31" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Maap</div>
+  <div class="message-time">23:31</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="22/06/2019" data-time="23:32" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Becanda</div>
+  <div class="message-time">23:32</div>
+</div>
+    <div class="message" data-sender="Alan || SDIT AU 13" data-date="22/06/2019" data-time="23:32" data-type="text">
+  <div class="message-sender">Alan || SDIT AU 13</div>
+  
+  <div class="message-text">Karna udah lama aku gk ketawa karna sakit</div>
+  <div class="message-time">23:32</div>
+</div>
+    <div class="date-separator"><span>10/08/2019</span></div>
+    <div class="system-message">Your security code with Alan || SDIT AU 13 changed. Tap to learn more.</div>
+    <div class="date-separator"><span>22/09/2019</span></div>
+    <div class="system-message">+62 878-7842-4573 left</div>
+    <div class="date-separator"><span>30/12/2019</span></div>
+    <div class="system-message">Alan || SDIT AU 13 changed their phone number to a new number. &lt;b&gt;Message or add the new number&lt;/b&gt;</div>
+    <div class="date-separator"><span>20/03/2020</span></div>
+    <div class="system-message">Your security code with Pks-Bu Dewi changed. Tap to learn more.</div>
+    <div class="date-separator"><span>03/05/2020</span></div>
+    <div class="system-message">Pks-Bu Dewi left</div>
+    <div class="date-separator"><span>13/10/2020</span></div>
+    <div class="system-message">You left</div>
+  </div>
+</body>
+</html>
